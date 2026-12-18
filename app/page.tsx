@@ -736,30 +736,42 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f7fb] text-gray-800 md:flex">
-      <aside className="w-full border-b border-gray-200 bg-white p-5 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
-        <h1 className="mb-7 text-2xl font-bold text-violet-700">WordFlow.</h1>
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#f7f7fb] text-gray-800 md:flex">
+      <aside className="w-full border-b border-gray-200 bg-white px-4 py-3 md:min-h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r md:p-5">
+        <h1 className="text-xl font-bold text-violet-700 md:mb-7 md:text-2xl">
+          WordFlow.
+        </h1>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-gray-400">
+        <p className="mb-3 hidden text-xs font-semibold uppercase tracking-widest text-gray-400 md:block">
           Menu
         </p>
 
-        <nav className="flex gap-2 overflow-x-auto md:flex-col">
+        {/* На телефоне — нижняя панель вкладок под большой палец, на десктопе — боковое меню */}
+        <nav
+          aria-label="Main"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t border-gray-200 bg-white/95 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur md:static md:z-auto md:flex md:flex-col md:gap-2 md:border-t-0 md:bg-transparent md:p-0 md:backdrop-blur-none"
+        >
           {menu.map((item) => (
             <button
               key={item.name}
+              aria-current={active === item.name ? "page" : undefined}
               onClick={() => {
                 setActive(item.name);
                 setFeedback(null);
               }}
-              className={`whitespace-nowrap rounded-xl px-4 py-3 text-left text-sm font-medium transition ${
+              className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] font-medium leading-tight transition md:min-h-0 md:flex-row md:justify-start md:gap-0 md:whitespace-nowrap md:px-4 md:py-3 md:text-left md:text-sm ${
                 active === item.name
                   ? "bg-violet-100 text-violet-700"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
-              <span className="mr-3">{item.icon}</span>
-              {item.name}
+              <span
+                aria-hidden="true"
+                className="text-lg leading-none md:mr-3 md:text-sm md:leading-normal"
+              >
+                {item.icon}
+              </span>
+              <span className="max-w-full">{item.name}</span>
             </button>
           ))}
         </nav>
@@ -772,15 +784,15 @@ export default function Home() {
         </div>
       </aside>
 
-      <section className="w-full p-5 md:p-10">
-        <header className="mb-9 flex items-center justify-between">
-          <div>
-            <p className="text-sm text-gray-400">Your learning space</p>
-            <h2 className="text-2xl font-bold md:text-3xl">
+      <section className="w-full min-w-0 px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 md:flex-1 md:p-10">
+        <header className="mb-5 flex items-center justify-between gap-3 sm:mb-7 md:mb-9">
+          <div className="min-w-0">
+            <p className="text-xs text-gray-400 sm:text-sm">Your learning space</p>
+            <h2 className="truncate text-xl font-bold sm:text-2xl md:text-3xl">
               {active === "Dashboard" ? "Welcome back!" : active}
             </h2>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-700">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-700 sm:h-11 sm:w-11">
             W
           </div>
         </header>
@@ -788,10 +800,10 @@ export default function Home() {
         {/* DASHBOARD */}
         {active === "Dashboard" && (
           <>
-            <div className="mb-7 rounded-3xl bg-gradient-to-r from-violet-600 to-indigo-500 p-7 text-white shadow-lg">
-              <p className="mb-2 text-sm text-violet-100">WORD OF THE DAY</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-3xl font-bold">
+            <div className="mb-5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-500 p-5 text-white shadow-lg sm:mb-7 sm:rounded-3xl sm:p-7">
+              <p className="mb-2 text-xs text-violet-100 sm:text-sm">WORD OF THE DAY</p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h3 className="min-w-0 break-words text-2xl font-bold sm:text-3xl">
                   {words[0]?.word || "Explore"}.
                 </h3>
                 {words[0] && (
@@ -801,7 +813,7 @@ export default function Home() {
                     </span>
                     <button
                       onClick={() => speakWord(words[0].word)}
-                      className="rounded-xl bg-white/20 px-3 py-1 text-xs font-semibold text-white hover:bg-white/30"
+                      className="min-h-9 rounded-xl bg-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/30"
                     >
                       🔊 Произнести
                     </button>
@@ -819,7 +831,7 @@ export default function Home() {
               )}
             </div>
 
-            <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:grid-cols-3 sm:gap-4">
               <Stat
                 title="My words"
                 value={String(words.length)}
@@ -834,24 +846,25 @@ export default function Home() {
                 title="Progress"
                 value={`${progressPercent}%`}
                 description="Learning progress"
+                className="col-span-2 sm:col-span-1"
               />
             </div>
 
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-xl font-bold">My vocabulary</h3>
-                <p className="mt-1 text-sm text-gray-400">
+                <h3 className="text-lg font-bold sm:text-xl">My vocabulary</h3>
+                <p className="mt-1 text-xs text-gray-400 sm:text-sm">
                   Your personal word collection
                 </p>
               </div>
 
-              <div className="flex gap-2">
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
                 <button
                   onClick={() => {
                     startChunk(0, "all");
                     setActive("Practice");
                   }}
-                  className="rounded-xl bg-violet-100 px-4 py-3 text-sm font-semibold text-violet-700 hover:bg-violet-200"
+                  className="min-h-11 rounded-xl bg-violet-100 px-4 py-3 text-sm font-semibold text-violet-700 hover:bg-violet-200"
                 >
                   Start practice
                 </button>
@@ -861,14 +874,14 @@ export default function Home() {
                     setBulkNotice(null);
                     setShowModal(true);
                   }}
-                  className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-700"
+                  className="min-h-11 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-700"
                 >
                   + Add words
                 </button>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-gray-100 bg-white px-4 py-1 shadow-sm sm:p-5">
               {words.length === 0 ? (
                 <div className="py-10 text-center">
                   <div className="mb-3 text-4xl">📚</div>
@@ -882,7 +895,7 @@ export default function Home() {
                       setBulkNotice(null);
                       setShowModal(true);
                     }}
-                    className="mt-5 font-semibold text-violet-600"
+                    className="mt-5 min-h-11 px-3 font-semibold text-violet-600"
                   >
                     Add your first word →
                   </button>
@@ -892,9 +905,9 @@ export default function Home() {
                   {words.slice(0, 5).map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 py-4"
+                      className="flex items-start justify-between gap-3 py-3.5 sm:items-center sm:py-4"
                     >
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-semibold text-gray-900">
                             {item.word}
@@ -914,7 +927,7 @@ export default function Home() {
                         </p>
                       </div>
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium sm:px-3 sm:text-xs ${
                           item.learned
                             ? "bg-green-50 text-green-700"
                             : "bg-violet-50 text-violet-700"
@@ -932,8 +945,8 @@ export default function Home() {
 
         {/* MY VOCABULARY + ПАПКИ + УДАЛЕНИЕ + ВЫУЧЕННЫЕ */}
         {active === "My vocabulary" && (
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="space-y-5 sm:space-y-6">
+            <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base font-bold text-gray-900">
@@ -949,7 +962,7 @@ export default function Home() {
                     setBulkNotice(null);
                     setShowModal(true);
                   }}
-                  className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
+                  className="min-h-11 w-full rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 sm:w-auto"
                 >
                   + Add words
                 </button>
@@ -958,7 +971,7 @@ export default function Home() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   onClick={() => setSelectedFolderId("all")}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`min-h-9 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                     selectedFolderId === "all"
                       ? "bg-violet-600 text-white"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -972,7 +985,7 @@ export default function Home() {
                     <button
                       key={f.id}
                       onClick={() => setSelectedFolderId(f.id)}
-                      className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                      className={`min-h-9 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                         selectedFolderId === f.id
                           ? "bg-violet-600 text-white"
                           : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -989,11 +1002,11 @@ export default function Home() {
                   value={newFolderName}
                   onChange={(e) => setNewFolderName(e.target.value)}
                   placeholder="Название новой папки (например, Набор 20 слов)"
-                  className="min-w-[220px] flex-1 rounded-xl border border-gray-200 px-3.5 py-2 text-sm outline-none focus:border-violet-500"
+                  className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-gray-200 px-3.5 py-2 text-sm outline-none focus:border-violet-500 sm:w-auto sm:min-w-[220px]"
                 />
                 <button
                   onClick={createFolder}
-                  className="rounded-xl bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-200"
+                  className="min-h-11 w-full rounded-xl bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-200 sm:w-auto"
                 >
                   + Создать папку
                 </button>
@@ -1012,7 +1025,7 @@ export default function Home() {
                           key={f.id}
                           type="button"
                           onClick={() => toggleMergeFolder(f.id)}
-                          className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                          className={`min-h-9 rounded-xl border px-3 py-2 text-xs font-medium transition ${
                             checked
                               ? "border-violet-600 bg-violet-50 text-violet-700"
                               : "border-gray-200 bg-white text-gray-600"
@@ -1031,12 +1044,12 @@ export default function Home() {
                         value={mergedFolderTitle}
                         onChange={(e) => setMergedFolderTitle(e.target.value)}
                         placeholder="Название объединённой папки (необязательно)"
-                        className="min-w-[220px] flex-1 rounded-xl border border-gray-200 px-3.5 py-2 text-sm outline-none focus:border-violet-500"
+                        className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-gray-200 px-3.5 py-2 text-sm outline-none focus:border-violet-500 sm:w-auto sm:min-w-[220px]"
                       />
                       <button
                         type="button"
                         onClick={mergeSelectedFolders}
-                        className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
+                        className="min-h-11 w-full rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 sm:w-auto"
                       >
                         Объединить ({mergeFolderIds.length})
                       </button>
@@ -1051,7 +1064,7 @@ export default function Home() {
               <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500">
                 В изучении ({activeLearningWordsList.length})
               </h3>
-              <div className="grid gap-4">
+              <div className="grid gap-3 sm:gap-4">
                 {activeLearningWordsList.length === 0 ? (
                   <div className="rounded-2xl border border-gray-100 bg-white p-6 text-center text-sm text-gray-400 shadow-sm">
                     В этом разделе нет слов в изучении.
@@ -1060,12 +1073,12 @@ export default function Home() {
                   activeLearningWordsList.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
+                      className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2.5">
-                            <h4 className="text-lg font-bold text-gray-900">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                            <h4 className="break-words text-base font-bold text-gray-900 sm:text-lg">
                               {item.word}
                             </h4>
                             <span className="text-xs text-gray-400">
@@ -1076,7 +1089,7 @@ export default function Home() {
                             </span>
                             <button
                               onClick={() => speakWord(item.word)}
-                              className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 hover:bg-gray-200"
+                              className="min-h-8 rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-200"
                             >
                               🔊 Озвучить
                             </button>
@@ -1087,7 +1100,7 @@ export default function Home() {
                         </div>
                         <button
                           onClick={() => deleteWord(item.id)}
-                          className="rounded-lg border border-red-100 bg-red-50/70 px-3 py-1 text-xs font-semibold text-red-600 hover:bg-red-100"
+                          className="min-h-9 shrink-0 rounded-lg border border-red-100 bg-red-50/70 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100"
                         >
                           Удалить
                         </button>
@@ -1120,9 +1133,9 @@ export default function Home() {
                   learnedWordsList.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-green-100 bg-white p-4 shadow-sm"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-green-100 bg-white p-3.5 shadow-sm sm:p-4"
                     >
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-bold text-gray-900">
                             {item.word}
@@ -1140,7 +1153,7 @@ export default function Home() {
                       </div>
                       <button
                         onClick={() => deleteWord(item.id)}
-                        className="rounded-lg border border-red-100 bg-red-50/70 px-3 py-1 text-xs font-semibold text-red-600 hover:bg-red-100"
+                        className="min-h-9 shrink-0 rounded-lg border border-red-100 bg-red-50/70 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100"
                       >
                         Удалить
                       </button>
@@ -1154,14 +1167,14 @@ export default function Home() {
 
         {/* PRACTICE ПО ПЯТЬ СЛОВ ИЗ ПАПКИ */}
         {active === "Practice" && (
-          <div className="max-w-2xl">
+          <div className="w-full max-w-2xl">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-gray-500">
                 Папка:
               </span>
               <button
                 onClick={() => startChunk(0, "all")}
-                className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                className={`min-h-9 rounded-xl px-3 py-2 text-xs font-semibold ${
                   practiceFolderId === "all"
                     ? "bg-violet-100 text-violet-700"
                     : "bg-white text-gray-500 border border-gray-100"
@@ -1177,7 +1190,7 @@ export default function Home() {
                   <button
                     key={f.id}
                     onClick={() => startChunk(0, f.id)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                    className={`min-h-9 rounded-xl px-3 py-2 text-xs font-semibold ${
                       practiceFolderId === f.id
                         ? "bg-violet-100 text-violet-700"
                         : "bg-white text-gray-500 border border-gray-100"
@@ -1190,7 +1203,7 @@ export default function Home() {
             </div>
 
             {practiceSourceWords.length === 0 ? (
-              <div className="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm">
+              <div className="rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm sm:p-8">
                 <div className="mb-2 text-3xl">✅</div>
                 <p className="font-semibold text-gray-800">
                   В этой папке нет невыученных слов!
@@ -1204,7 +1217,7 @@ export default function Home() {
                     setBulkNotice(null);
                     setShowModal(true);
                   }}
-                  className="mt-4 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white"
+                  className="mt-4 min-h-11 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white"
                 >
                   + Add words
                 </button>
@@ -1220,7 +1233,7 @@ export default function Home() {
                     <button
                       key={idx}
                       onClick={() => startChunk(idx, practiceFolderId)}
-                      className={`rounded-xl px-3 py-1 text-xs font-semibold ${
+                      className={`min-h-9 rounded-xl px-3 py-2 text-xs font-semibold ${
                         chunkIndex === idx
                           ? "bg-violet-600 text-white"
                           : "bg-white text-gray-600 border border-gray-100"
@@ -1232,11 +1245,11 @@ export default function Home() {
                 </div>
 
                 {/* Индикатор этапов */}
-                <div className="mb-5 flex flex-wrap items-center gap-2">
+                <div className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                   {STAGES.map((st) => (
                     <span
                       key={st.key}
-                      className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                      className={`flex min-h-9 items-center rounded-xl px-3 py-1.5 text-xs font-semibold leading-tight ${
                         stage === st.key
                           ? "bg-violet-600 text-white"
                           : "bg-white text-gray-400 border border-gray-100"
@@ -1247,7 +1260,7 @@ export default function Home() {
                   ))}
                   <button
                     onClick={() => startChunk(chunkIndex, practiceFolderId)}
-                    className="ml-auto text-xs font-medium text-violet-600 hover:underline"
+                    className="min-h-9 rounded-xl px-3 py-1.5 text-xs font-medium text-violet-600 hover:underline sm:ml-auto sm:px-0"
                   >
                     Начать группу заново
                   </button>
@@ -1255,8 +1268,8 @@ export default function Home() {
 
                 {/* ЭТАП 1: ОБЗОР ПЯТЁРКИ */}
                 {stage === "review" && reviewWord && (
-                  <div className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
-                    <div className="mb-4 flex items-center justify-between text-xs font-medium text-gray-400">
+                  <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-gray-400">
                       <span>
                         Группа {chunkIndex + 1} из {chunks.length} · Слово{" "}
                         {reviewIndex + 1} из {currentChunk.length}
@@ -1266,8 +1279,8 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <div className="rounded-2xl bg-violet-50/70 p-6 text-center">
-                      <h3 className="text-3xl font-bold text-gray-900">
+                    <div className="rounded-2xl bg-violet-50/70 p-4 text-center sm:p-6">
+                      <h3 className="break-words text-2xl font-bold text-gray-900 sm:text-3xl">
                         {reviewWord.word}
                       </h3>
                       <p className="mt-1 text-sm text-gray-500">
@@ -1275,12 +1288,12 @@ export default function Home() {
                       </p>
                       <button
                         onClick={() => speakWord(reviewWord.word)}
-                        className="mt-3 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-violet-700 shadow-xs hover:bg-violet-100"
+                        className="mt-3 min-h-10 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-violet-700 shadow-xs hover:bg-violet-100"
                       >
                         🔊 Повторить произношение
                       </button>
 
-                      <p className="mt-5 text-lg font-semibold text-violet-800">
+                      <p className="mt-4 text-base font-semibold text-violet-800 sm:mt-5 sm:text-lg">
                         {reviewWord.translation}
                       </p>
                       <p className="mt-2 text-sm text-gray-600">
@@ -1291,11 +1304,11 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between gap-3">
+                    <div className="mt-5 flex items-stretch justify-between gap-2 sm:mt-6 sm:items-center sm:gap-3">
                       <button
                         disabled={reviewIndex === 0}
                         onClick={() => setReviewIndex((i) => Math.max(0, i - 1))}
-                        className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 disabled:opacity-40"
+                        className="min-h-11 shrink-0 rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-medium text-gray-600 disabled:opacity-40 sm:px-4"
                       >
                         ← Назад
                       </button>
@@ -1303,14 +1316,14 @@ export default function Home() {
                       {reviewIndex + 1 < currentChunk.length ? (
                         <button
                           onClick={() => setReviewIndex((i) => i + 1)}
-                          className="rounded-xl bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-violet-700"
+                          className="min-h-11 flex-1 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-700 sm:flex-none sm:px-6"
                         >
                           Следующее слово →
                         </button>
                       ) : (
                         <button
                           onClick={() => startStageQueue("choice", currentChunk)}
-                          className="rounded-xl bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-violet-700"
+                          className="min-h-11 flex-1 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold leading-snug text-white hover:bg-violet-700 sm:flex-none sm:px-6"
                         >
                           Перейти к выбору перевода →
                         </button>
@@ -1321,8 +1334,8 @@ export default function Home() {
 
                 {/* ЭТАПЫ 2–5 */}
                 {stage !== "review" && stage !== "done" && activeQueueWord && (
-                  <div className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
-                    <div className="mb-4 flex items-center justify-between text-xs font-medium text-gray-400">
+                  <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-gray-400">
                       <span>
                         Группа {chunkIndex + 1} из {chunks.length} · В очереди:{" "}
                         {queueIds.length}
@@ -1337,8 +1350,8 @@ export default function Home() {
 
                     {stage === "choice" && (
                       <div>
-                        <div className="mb-6 text-center">
-                          <h3 className="text-3xl font-bold text-gray-900">
+                        <div className="mb-5 text-center sm:mb-6">
+                          <h3 className="break-words text-2xl font-bold text-gray-900 sm:text-3xl">
                             {activeQueueWord.word}
                           </h3>
                           <p className="mt-1 text-xs text-gray-400">
@@ -1353,7 +1366,7 @@ export default function Home() {
                               onClick={() =>
                                 handleAnswer(opt.id === activeQueueWord.id)
                               }
-                              className="rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-60"
+                              className="min-h-12 rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-60"
                             >
                               {opt.translation}
                             </button>
@@ -1364,7 +1377,7 @@ export default function Home() {
 
                     {stage === "definition" && (
                       <div>
-                        <p className="mb-6 rounded-2xl bg-violet-50 p-5 text-center text-base text-gray-800">
+                        <p className="mb-5 rounded-2xl bg-violet-50 p-4 text-center text-sm text-gray-800 sm:mb-6 sm:p-5 sm:text-base">
                           {activeQueueWord.definition}
                         </p>
                         <div className="grid gap-3 sm:grid-cols-2">
@@ -1375,7 +1388,7 @@ export default function Home() {
                               onClick={() =>
                                 handleAnswer(opt.id === activeQueueWord.id)
                               }
-                              className="rounded-xl border border-gray-200 px-4 py-3 text-center text-sm font-semibold text-gray-800 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-60"
+                              className="min-h-12 break-words rounded-xl border border-gray-200 px-4 py-3 text-center text-sm font-semibold text-gray-800 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-60"
                             >
                               {opt.word}
                             </button>
@@ -1386,7 +1399,7 @@ export default function Home() {
 
                     {stage === "typing" && (
                       <form onSubmit={handleTypingSubmit}>
-                        <div className="mb-5 rounded-2xl bg-violet-50 p-5 text-center">
+                        <div className="mb-4 rounded-2xl bg-violet-50 p-4 text-center sm:mb-5 sm:p-5">
                           <p className="text-sm text-gray-500">
                             Перевод:{" "}
                             <b className="text-gray-800">
@@ -1402,12 +1415,12 @@ export default function Home() {
                           onChange={(e) => setTypedAnswer(e.target.value)}
                           disabled={!!feedback}
                           placeholder="Введите английское слово..."
-                          className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
+                          className="min-h-12 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
                         />
                         {!feedback && (
                           <button
                             type="submit"
-                            className="mt-4 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700"
+                            className="mt-4 min-h-12 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700"
                           >
                             Проверить
                           </button>
@@ -1417,11 +1430,11 @@ export default function Home() {
 
                     {stage === "sentence" && (
                       <form onSubmit={handleTypingSubmit}>
-                        <div className="mb-5 rounded-2xl bg-violet-50 p-5 text-center">
+                        <div className="mb-4 rounded-2xl bg-violet-50 p-4 text-center sm:mb-5 sm:p-5">
                           <p className="text-xs font-medium uppercase tracking-wider text-violet-600">
                             Перевод: {activeQueueWord.translation}
                           </p>
-                          <p className="mt-3 text-base font-medium text-gray-800">
+                          <p className="mt-3 text-sm font-medium text-gray-800 sm:text-base">
                             “
                             {makeBlankExample(
                               activeQueueWord.example,
@@ -1435,12 +1448,12 @@ export default function Home() {
                           onChange={(e) => setTypedAnswer(e.target.value)}
                           disabled={!!feedback}
                           placeholder="Впишите пропущенное слово..."
-                          className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
+                          className="min-h-12 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
                         />
                         {!feedback && (
                           <button
                             type="submit"
-                            className="mt-4 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700"
+                            className="mt-4 min-h-12 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700"
                           >
                             Проверить предложение
                           </button>
@@ -1450,7 +1463,7 @@ export default function Home() {
 
                     {feedback && (
                       <div
-                        className={`mt-6 rounded-2xl p-4 text-sm font-medium ${
+                        className={`mt-5 rounded-2xl p-4 text-sm font-medium sm:mt-6 ${
                           feedback.correct
                             ? "bg-green-50 text-green-800"
                             : "bg-red-50 text-red-700"
@@ -1459,7 +1472,7 @@ export default function Home() {
                         <p>{feedback.message}</p>
                         <button
                           onClick={proceedAfterFeedback}
-                          className="mt-3 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-700"
+                          className="mt-3 min-h-11 w-full rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 sm:w-auto sm:text-xs"
                         >
                           {feedback.correct
                             ? "Далее →"
@@ -1471,9 +1484,9 @@ export default function Home() {
                 )}
 
                 {stage === "done" && (
-                  <div className="rounded-3xl border border-gray-100 bg-white p-7 text-center shadow-sm">
+                  <div className="rounded-2xl border border-gray-100 bg-white p-5 text-center shadow-sm sm:rounded-3xl sm:p-7">
                     <div className="mb-3 text-4xl">🎉</div>
-                    <h3 className="text-2xl font-bold text-gray-900">
+                    <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
                       Все группы по 5 слов пройдены!
                     </h3>
                     <p className="mt-2 text-sm text-gray-500">
@@ -1482,7 +1495,7 @@ export default function Home() {
                     </p>
                     <button
                       onClick={() => startChunk(0, practiceFolderId)}
-                      className="mt-6 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-700"
+                      className="mt-5 min-h-11 w-full rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-700 sm:mt-6 sm:w-auto"
                     >
                       Начать с первой группы
                     </button>
@@ -1496,7 +1509,7 @@ export default function Home() {
         {/* STATISTICS */}
         {active === "Statistics" && (
           <div>
-            <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               <Stat
                 title="Total words"
                 value={String(words.length)}
@@ -1511,11 +1524,12 @@ export default function Home() {
                 title="Mistakes"
                 value={String(totalMistakes)}
                 description="Total wrong answers"
+                className="col-span-2 sm:col-span-1"
               />
             </div>
 
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-              <h3 className="mb-4 text-base font-bold text-gray-900">
+            <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+              <h3 className="mb-3 text-base font-bold text-gray-900 sm:mb-4">
                 Слова, в которых были ошибки
               </h3>
               {words.filter((w) => w.mistakes > 0).length === 0 ? (
@@ -1529,15 +1543,15 @@ export default function Home() {
                     .map((w) => (
                       <div
                         key={w.id}
-                        className="flex items-center justify-between py-3 text-sm"
+                        className="flex items-center justify-between gap-3 py-3 text-sm"
                       >
-                        <span className="font-semibold text-gray-800">
+                        <span className="min-w-0 flex-1 break-words font-semibold text-gray-800">
                           {w.word}{" "}
                           <span className="font-normal text-gray-400">
                             — {w.translation}
                           </span>
                         </span>
-                        <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600">
+                        <span className="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600">
                           Ошибок: {w.mistakes}
                         </span>
                       </div>
@@ -1551,13 +1565,14 @@ export default function Home() {
 
       {/* МОДАЛКА ДОБАВЛЕНИЯ ОДНОГО ИЛИ СПИСКА АНГЛИЙСКИХ СЛОВ */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-5">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-7 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-xl font-bold">Add words</h3>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-5">
+          <div className="max-h-[92dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:max-h-[90vh] sm:rounded-3xl sm:p-7">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold sm:text-xl">Add words</h3>
               <button
                 onClick={() => setShowModal(false)}
-                className="text-xl text-gray-400"
+                aria-label="Close"
+                className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-gray-400 hover:bg-gray-100"
               >
                 ×
               </button>
@@ -1567,7 +1582,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setModalTab("single")}
-                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
+                className={`min-h-10 flex-1 rounded-xl px-2 py-2 text-xs font-semibold leading-tight transition ${
                   modalTab === "single"
                     ? "bg-white text-violet-700 shadow-xs"
                     : "text-gray-500"
@@ -1578,7 +1593,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setModalTab("bulk")}
-                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
+                className={`min-h-10 flex-1 rounded-xl px-2 py-2 text-xs font-semibold leading-tight transition ${
                   modalTab === "bulk"
                     ? "bg-white text-violet-700 shadow-xs"
                     : "text-gray-500"
@@ -1595,7 +1610,7 @@ export default function Home() {
               <select
                 value={targetFolderId}
                 onChange={(e) => setTargetFolderId(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
+                className="min-h-11 w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
               >
                 {folders.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -1623,14 +1638,14 @@ export default function Home() {
                           }
                         }}
                         placeholder="Например: cat, hot, persevere"
-                        className="min-w-0 flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
+                        className="min-h-11 min-w-0 flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
                         autoFocus
                       />
                       <button
                         type="button"
                         onClick={handleSingleLookup}
                         disabled={lookupLoading}
-                        className="shrink-0 rounded-xl bg-violet-100 px-3.5 py-2.5 text-xs font-semibold text-violet-700 hover:bg-violet-200 disabled:opacity-50"
+                        className="min-h-11 shrink-0 rounded-xl bg-violet-100 px-3 py-2.5 text-xs font-semibold text-violet-700 hover:bg-violet-200 disabled:opacity-50 sm:px-3.5"
                       >
                         {lookupLoading ? "Поиск..." : "✨ Подтянуть"}
                       </button>
@@ -1650,7 +1665,7 @@ export default function Home() {
                       value={translation}
                       onChange={(e) => setTranslation(e.target.value)}
                       placeholder="Подтянется автоматически или впиши сам"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
+                      className="min-h-11 w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
                     />
                   </div>
 
@@ -1662,7 +1677,7 @@ export default function Home() {
                       value={phonetic}
                       onChange={(e) => setPhonetic(e.target.value)}
                       placeholder="/kæt/"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
+                      className="min-h-11 w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
                     />
                   </div>
 
@@ -1674,7 +1689,7 @@ export default function Home() {
                       value={example}
                       onChange={(e) => setExample(e.target.value)}
                       placeholder="Пример предложения на английском"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
+                      className="min-h-11 w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
                     />
                   </div>
 
@@ -1686,14 +1701,14 @@ export default function Home() {
                       value={definition}
                       onChange={(e) => setDefinition(e.target.value)}
                       placeholder="Определение на английском"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
+                      className="min-h-11 w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-violet-500"
                     />
                   </div>
                 </div>
 
                 <button
                   onClick={addSingleWord}
-                  className="mt-5 w-full rounded-xl bg-violet-600 py-3 font-semibold text-white hover:bg-violet-700"
+                  className="mt-5 min-h-12 w-full rounded-xl bg-violet-600 py-3 font-semibold text-white hover:bg-violet-700"
                 >
                   Add word
                 </button>
@@ -1723,7 +1738,7 @@ export default function Home() {
                   type="button"
                   disabled={bulkGenerating}
                   onClick={handleGenerateBulkDrafts}
-                  className="mt-3 w-full rounded-xl bg-violet-100 py-2.5 text-xs font-semibold text-violet-700 hover:bg-violet-200 disabled:opacity-50"
+                  className="mt-3 min-h-11 w-full rounded-xl bg-violet-100 px-3 py-2.5 text-xs font-semibold text-violet-700 hover:bg-violet-200 disabled:opacity-50"
                 >
                   {bulkGenerating
                     ? "Подтягиваю переводы и примеры..."
@@ -1742,8 +1757,8 @@ export default function Home() {
                           key={d.id}
                           className="rounded-2xl border border-gray-100 bg-violet-50/40 p-3.5 text-xs"
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-gray-900">
+                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                            <span className="min-w-0 break-words font-bold text-gray-900">
                               {idx + 1}. {d.word}
                             </span>
                             <span className="text-gray-400">{d.phonetic}</span>
@@ -1791,7 +1806,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={saveBulkDrafts}
-                      className="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700"
+                      className="min-h-12 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700"
                     >
                       Добавить все в папку ({bulkDrafts.length})
                     </button>
@@ -1810,15 +1825,21 @@ function Stat({
   title,
   value,
   description,
+  className = "",
 }: {
   title: string;
   value: string;
   description: string;
+  className?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-      <p className="text-sm text-gray-400">{title}</p>
-      <p className="my-2 text-3xl font-bold text-violet-700">{value}</p>
+    <div
+      className={`min-w-0 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5 ${className}`}
+    >
+      <p className="truncate text-xs text-gray-400 sm:text-sm">{title}</p>
+      <p className="my-1.5 text-2xl font-bold text-violet-700 sm:my-2 sm:text-3xl">
+        {value}
+      </p>
       <p className="text-xs text-gray-400">{description}</p>
     </div>
   );
